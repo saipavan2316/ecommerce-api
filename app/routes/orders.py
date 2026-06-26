@@ -66,6 +66,29 @@ def checkout(
     db.add(order)
     db.commit()
     db.refresh(order)
+    # Create Order Items
+    for item in cart.items:
+        order_item = OrderItem(
+            order_id=order.id,
+            product_id=item.product_id,
+            quantity=item.quantity,
+            price=item.product.price
+        )
+
+        db.add(order_item)
+
+        # Reduce stock
+        if item.quantity > item.product.stock:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Not enough stock for {item.product.name}"
+            )
+
+        item.product.stock -= item.quantity
+    for item in cart.items:
+        db.delete(item)
+
+    db.commit()
 
     return order
 

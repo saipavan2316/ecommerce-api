@@ -22,7 +22,7 @@ from app.routes.wishlist import router as wishlist_router
 from app.routes.coupons import router as coupon_router
 from app.routes.address import router as address_router
 from app.routes.payment import router as payment_router
-
+from app.routes.admin import router as admin_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -37,6 +37,7 @@ app.include_router(wishlist_router)
 app.include_router(coupon_router)
 app.include_router(address_router)
 app.include_router(payment_router)
+app.include_router(admin_router)
 
 
 

@@ -61,6 +61,8 @@ def create_payment_session(
 
         success_url="http://localhost:8000/payment/success",
 
+
+
         cancel_url="http://localhost:8000/payment/cancel",
 
         metadata={
@@ -70,12 +72,14 @@ def create_payment_session(
 
     order.stripe_session_id = session.id
 
+
     db.commit()
     db.refresh(order)
 
     return {
         "checkout_url": session.url
     }
+
 
 @router.get("/success")
 def payment_success():
